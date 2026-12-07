@@ -8,13 +8,13 @@
     --bg-card: #FBF9F4;
     --ink: #111111;
     --ink-muted: #524E47;
-    --accent-red: #8E2424;
-    --accent-red-hover: #721A1A;
+    --accent-red: #942B2B;
+    --accent-red-hover: #781F1F;
     --border-hairline: rgba(17, 17, 17, 0.14);
     --shadow-soft: 0 10px 30px rgba(17, 17, 17, 0.06);
 
     --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
-    --font-script: 'Sacramento', cursive;
+    --font-script: 'La Belle Aurore', cursive;
     --font-body: 'Outfit', system-ui, -apple-system, sans-serif;
 
     --radius: 4px;
@@ -140,11 +140,11 @@ ul {
     font-weight: 400;
     text-transform: none;
     color: var(--accent-red);
-    font-size: 1.18em;
-    line-height: 0.8;
-    letter-spacing: 0;
+    font-size: 1.12em;
+    line-height: 0.9;
+    letter-spacing: 0.01em;
     display: inline-block;
-    padding-inline: 0.08em;
+    padding-inline: 0.12em;
     vertical-align: baseline;
 }
 
@@ -261,7 +261,7 @@ ul {
 }
 
 .hero-tagline .script-accent {
-    font-size: 1.32em;
+    font-size: 1.24em;
     margin-left: 0.08em;
 }
 
