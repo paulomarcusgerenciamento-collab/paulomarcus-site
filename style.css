@@ -135,7 +135,7 @@ ul {
     z-index: 2;
     font-family: var(--font-cursive);
     font-weight: 400;
-    font-size: clamp(2.6rem, 8.5vw, 4.2rem);
+    font-size: clamp(4.8rem, 16vw, 7.5rem);
     line-height: 1;
     color: var(--accent-red);
     white-space: nowrap;
@@ -267,7 +267,7 @@ ul {
     object-fit: cover;
     object-position: center 45%;
     filter: grayscale(100%) contrast(0.95);
-    opacity: 0.18;
+    opacity: 0.38;
     display: block;
 }
 
@@ -275,8 +275,8 @@ ul {
     position: absolute;
     inset: 0;
     background:
-        linear-gradient(180deg, rgba(251, 249, 244, 0.72) 0%, rgba(251, 249, 244, 0.34) 48%, rgba(251, 249, 244, 0.8) 100%),
-        radial-gradient(ellipse at center, rgba(251, 249, 244, 0.42) 0%, rgba(251, 249, 244, 0.18) 72%);
+        linear-gradient(180deg, rgba(251, 249, 244, 0.55) 0%, rgba(251, 249, 244, 0.2) 48%, rgba(251, 249, 244, 0.65) 100%),
+        radial-gradient(ellipse at center, rgba(251, 249, 244, 0.3) 0%, rgba(251, 249, 244, 0.1) 72%);
 }
 
 .hero-inner {
@@ -285,7 +285,7 @@ ul {
 }
 
 .hero-copy {
-    max-width: 780px;
+    max-width: 100%;
     margin: 0 auto;
     text-align: center;
     display: flex;
@@ -294,21 +294,22 @@ ul {
 }
 
 .hero-copy .watermark-lockup {
-    display: inline-block;
-    width: auto;
+    display: block;
+    width: 100%;
     max-width: 100%;
     text-align: center;
+    padding-bottom: 1.2rem;
 }
 
 .hero-copy .watermark-word {
-    font-size: clamp(3.4rem, 15.5vw, 8.8rem);
+    font-size: clamp(3.8rem, 20vw, 9rem);
 }
 
 .hero-copy .watermark-cursive {
     left: 50%;
     transform: translateX(-50%);
-    bottom: 0.05rem;
-    font-size: clamp(2.8rem, 10vw, 5.2rem);
+    bottom: 0.15rem;
+    font-size: clamp(4.8rem, 16vw, 7.5rem);
 }
 
 .hero-lead {
@@ -1024,7 +1025,7 @@ ul {
     .watermark-cursive {
         left: 22%;
         bottom: 0;
-        font-size: clamp(3.4rem, 5.2vw, 4.8rem);
+        font-size: clamp(5.5rem, 8.5vw, 8rem);
     }
 
     .split-content .watermark-word {
@@ -1032,22 +1033,26 @@ ul {
     }
 
     .split-content .watermark-cursive {
-        font-size: clamp(2.8rem, 4.2vw, 3.8rem);
+        font-size: clamp(4.5rem, 6.8vw, 6.2rem);
     }
 
     .hero {
         padding: 6.5rem 0 7.5rem;
     }
 
+    .hero-copy .watermark-lockup {
+        padding-bottom: 1.4rem;
+    }
+
     .hero-copy .watermark-word {
-        font-size: clamp(5.4rem, 9.5vw, 8.8rem);
+        font-size: clamp(8rem, 19vw, 18rem);
     }
 
     .hero-copy .watermark-cursive {
         left: 50%;
         transform: translateX(-50%);
-        bottom: 0;
-        font-size: clamp(3.6rem, 5.8vw, 5.2rem);
+        bottom: 0.1rem;
+        font-size: clamp(5.5rem, 8.5vw, 8rem);
     }
 
     .hero-actions .btn-dark {
