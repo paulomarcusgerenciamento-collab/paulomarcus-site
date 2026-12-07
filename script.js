@@ -63,240 +63,535 @@ document.addEventListener('DOMContentLoaded', () => {
         observer.observe(el);
     });
     
-    // 4. Instagram Feed Carousel & Live Interaction Logic
-    let postsData = [
+    // 4. Portfólio automático via Instagram (Behold)
+    const BEHOLD_FEED_URL = 'https://feeds.behold.so/0h0K6THpbYJmqqJJRfPY';
+    const WHATSAPP_NUMBER = '5573998413055';
+
+    // Snapshot de segurança com posts reais caso o feed falhe temporariamente
+    const FALLBACK_POSTS = [
         {
-            id: 1,
-            image: 'imagens/WhatsApp Image 2026-05-17 at 10.23.41 PM (2).jpeg',
-            likes: 342,
-            liked: false,
-            caption: 'Mandala ornamental em Fineline. Detalhes milimétricos que fluem com a anatomia do corpo. Agende seu horário!',
-            comments: [
-                { author: 'mariana.silva', text: 'Sem palavras para esse traço! Perfeito demais.' },
-                { author: 'carlos_edu', text: 'Ficou extremamente simétrica. Trabalho de mestre!' }
-            ]
+            id: '18292530667292551',
+            mediaType: 'CAROUSEL_ALBUM',
+            timestamp: '2026-12-05T23:56:47+0000',
+            permalink: 'https://www.instagram.com/p/DglgrntkZZm/',
+            sizes: {
+                medium: { mediaUrl: 'https://behold.pictures/eyJ1IjoiY3RsYktLUVJRNk9OSnE1M0dTU3dBUVd5ZGFsMiIsImYiOiIwaDBLNlRIcGJZSm1xcUpKUmZQWSIsInAiOiIxODI5MjUzMDY2NzI5MjU1MSIsImgiOiIxMThrdW05In0.jpg?class=originalMedium' },
+                large: { mediaUrl: 'https://behold.pictures/eyJ1IjoiY3RsYktLUVJRNk9OSnE1M0dTU3dBUVd5ZGFsMiIsImYiOiIwaDBLNlRIcGJZSm1xcUpKUmZQWSIsInAiOiIxODI5MjUzMDY2NzI5MjU1MSIsImgiOiIxMThrdW05In0.jpg?class=originalLarge' }
+            },
+            caption: '🕊️ O Rique me procurou para reformar as letras do braço, mas elas estavam ruins demais: desalinhadas e feitas com máquina caseira.\n\nSugeri cobrir com um desenho que ele gostasse. Ele escolheu a pomba da capa do _Direto do Campo de Extermínio_, do Facção Central, com os detalhes de sangue igual à capa, só que em preto e cinza.\n\nCobri as letras de baixo. Só ficaram as 2 de cima, que ele volta depois pra corrigir.\n\nGostou? Orçamentos no direct.\n\n#FacçãoCentral #CoverUp #PauloMarcusTattoo'
         },
         {
-            id: 2,
-            image: 'imagens/WhatsApp Image 2026-05-17 at 10.23.41 PM.jpeg',
-            likes: 512,
-            liked: false,
-            caption: 'Leão em Blackwork e traços finos. Força e arte eternizadas na pele. Obrigado pela confiança!',
-            comments: [
-                { author: 'igor.fracalossi', text: 'Minha próxima tattoo com certeza!' },
-                { author: 'tassio_louzada', text: 'Melhor tatuador da região disparado!' }
-            ]
+            id: '18137866555786386',
+            mediaType: 'IMAGE',
+            timestamp: '2026-12-02T22:01:16+0000',
+            permalink: 'https://www.instagram.com/p/DgdlEg1pmRh/',
+            sizes: {
+                medium: { mediaUrl: 'https://behold.pictures/eyJ1IjoiY3RsYktLUVJRNk9OSnE1M0dTU3dBUVd5ZGFsMiIsImYiOiIwaDBLNlRIcGJZSm1xcUpKUmZQWSIsInAiOiIxODEzNzg2NjU1NTc4NjM4NiIsImgiOiIxZm5pbnd1In0.jpg?class=originalMedium' },
+                large: { mediaUrl: 'https://behold.pictures/eyJ1IjoiY3RsYktLUVJRNk9OSnE1M0dTU3dBUVd5ZGFsMiIsImYiOiIwaDBLNlRIcGJZSm1xcUpKUmZQWSIsInAiOiIxODEzNzg2NjU1NTc4NjM4NiIsImgiOiIxZm5pbnd1In0.jpg?class=originalLarge' }
+            },
+            caption: '✨ Tudo passa. 🍃\n\nAlgumas fases chegam para nos ensinar, outras para nos transformar. Mas nenhuma delas dura para sempre.\n\nAssim como o vento leva as sementes, a vida também nos ensina a deixar ir, recomeçar e florescer novamente. 🌿\n\nUma tatuagem delicada, carregada de significado, para lembrar que até os momentos difíceis são passageiros.\n\nTudo passa. E tudo nos transforma. ❤️\n\n📩 Gostou dessa ideia? Entre em contato e vamos transformar seu significado em uma arte única!\n\n#TattooFineline #TatuagemDelicada #TudoPassa #TatuagemFeminina #FineLineTattoo'
         },
         {
-            id: 3,
-            image: 'imagens/WhatsApp Image 2026-05-17 at 10.23.40 PM.jpeg',
-            likes: 289,
-            liked: false,
-            caption: 'Simetria e geometria sagrada. Cada linha calculada para um caimento corporal impecável.',
-            comments: [
-                { author: 'fernanda.gama', text: 'Amei cada detalhe desse projeto autoral!' }
-            ]
-        },
-        {
-            id: 4,
-            image: 'imagens/WhatsApp Image 2026-05-17 at 10.23.36 PM (3).jpeg',
-            likes: 418,
-            liked: false,
-            caption: 'Borboleta botânica e traço ultra-fino (fineline). Cicatrização impecável garantida.',
-            comments: [
-                { author: 'janete_campos', text: 'Super delicada! Traço maravilhoso.' },
-                { author: 'beatriz.m', text: 'Que lindeza! Já quero fazer uma parecida.' }
-            ]
-        },
-        {
-            id: 5,
-            image: 'imagens/WhatsApp Image 2026-05-17 at 10.23.39 PM (1).jpeg',
-            likes: 195,
-            liked: false,
-            caption: 'Caveira botânica em pontilhismo e traço fino. Arte exclusiva e autoral.',
-            comments: [
-                { author: 'rodrigo.s', text: 'Muito brutal esse design autoral!' }
-            ]
-        },
-        {
-            id: 6,
-            image: 'imagens/WhatsApp Image 2026-05-17 at 10.23.35 PM.jpeg',
-            likes: 624,
-            liked: false,
-            caption: 'Fases da Lua minimalistas na coluna. Delicadeza extrema em cada linha.',
-            comments: [
-                { author: 'gabriela_lima', text: 'Ficou incrivelmente reta e delicada!' },
-                { author: 'aline.silveira', text: 'Um dos trabalhos mais lindos que já vi.' }
-            ]
+            id: '18178850245409466',
+            mediaType: 'IMAGE',
+            timestamp: '2026-11-27T18:17:15+0000',
+            permalink: 'https://www.instagram.com/p/DgQTdbJxyqL/',
+            sizes: {
+                medium: { mediaUrl: 'https://behold.pictures/eyJ1IjoiY3RsYktLUVJRNk9OSnE1M0dTU3dBUVd5ZGFsMiIsImYiOiIwaDBLNlRIcGJZSm1xcUpKUmZQWSIsInAiOiIxODE3ODg1MDI0NTQwOTQ2NiIsImgiOiIxcG4xdDF0In0.jpg?class=originalMedium' },
+                large: { mediaUrl: 'https://behold.pictures/eyJ1IjoiY3RsYktLUVJRNk9OSnE1M0dTU3dBUVd5ZGFsMiIsImYiOiIwaDBLNlRIcGJZSm1xcUpKUmZQWSIsInAiOiIxODE3ODg1MDI0NTQwOTQ2NiIsImgiOiIxcG4xdDF0In0.jpg?class=originalLarge' }
+            },
+            caption: 'Delicadeza nos detalhes, personalidade na composição. ✨\n\nUma tattoo minimalista, com traços finos e elementos ornamentais que se encontram em uma composição leve e harmoniosa.\n\nÀs vezes, são os pequenos detalhes que fazem uma tatuagem se destacar. 🖤\n\nTem uma ideia de tattoo? Me chama no direct e vamos conversar sobre seu projeto.\n\nPaulo Marcus Tattoo\n\n#FinelineTattoo #TattooDelicada #PauloMarcusTattoo #OrçamentoTattoo'
         }
     ];
 
-    const track = document.getElementById('instagram-carousel-track');
-    const prevBtn = document.getElementById('carousel-prev');
-    const nextBtn = document.getElementById('carousel-next');
-    let currentPosition = 0;
-    const cardWidth = 304; // card (280) + gap (24)
-    let highlightedCardId = null;
+    const portfolioGrid = document.getElementById('portfolio-grid');
+    const modal = document.getElementById('portfolio-modal');
+    const modalMedia = document.getElementById('portfolio-modal-media');
+    const modalPrev = document.getElementById('portfolio-modal-prev');
+    const modalNext = document.getElementById('portfolio-modal-next');
+    const modalCounter = document.getElementById('portfolio-modal-counter');
+    const modalTitle = document.getElementById('portfolio-modal-title');
+    const modalDate = document.getElementById('portfolio-modal-date');
+    const modalMeta = document.getElementById('portfolio-modal-meta');
+    const modalCaption = document.getElementById('portfolio-modal-caption');
+    const modalBudget = document.getElementById('portfolio-modal-budget');
+    const modalIg = document.getElementById('portfolio-modal-ig');
+    const modalClose = document.getElementById('portfolio-modal-close');
 
-    function renderCarousel() {
-        if (!track) return;
-        track.innerHTML = '';
-        
-        postsData.forEach((post) => {
-            const card = document.createElement('div');
-            card.className = `instagram-card${highlightedCardId === post.id ? ' highlight' : ''}`;
-            card.dataset.id = post.id;
-            
-            // Build comments HTML
-            const commentsHtml = post.comments.map(c => `
-                <div class="instagram-comment">
-                    <span class="instagram-comment-author">${c.author}</span>${c.text}
-                </div>
-            `).join('');
- 
-            card.innerHTML = `
-                <div class="instagram-card-header">
-                    <img class="instagram-card-avatar" src="imagens/WhatsApp Image 2026-05-17 at 10.23.44 PM.jpeg" alt="Paulo Marcus">
-                    <div class="instagram-card-user-info">
-                        <a href="https://instagram.com/paulomarcus.tattoo" target="_blank" class="instagram-card-username">paulomarcus.tattoo</a>
-                        <span class="instagram-card-location">Itamaraju, Bahia</span>
-                    </div>
-                </div>
-                <div class="instagram-card-image-wrapper">
-                    <img class="instagram-card-image" src="${post.image}" alt="Tatuagem do Portfólio">
-                </div>
-                <div class="instagram-card-actions">
-                    <button class="instagram-card-action-btn like-btn ${post.liked ? 'liked' : ''}" aria-label="Curtir">
-                        ${post.liked ? '❤️' : '🤍'}
-                    </button>
-                    <button class="instagram-card-action-btn" aria-label="Comentar" onclick="this.closest('.instagram-card').querySelector('.instagram-card-input').focus()">
-                        💬
-                    </button>
-                    <a href="https://wa.me/5511959580702" target="_blank" class="instagram-card-action-btn" style="text-decoration:none;" aria-label="Compartilhar no WhatsApp">
-                        ✈️
-                    </a>
-                </div>
-                <div class="instagram-card-likes">${post.likes} curtidas</div>
-                <div class="instagram-card-caption">
-                    <span class="instagram-card-caption-username">paulomarcus.tattoo</span>${post.caption}
-                </div>
-                <div class="instagram-card-comments">
-                    ${commentsHtml}
-                </div>
-                <div class="instagram-card-input-area">
-                    <input type="text" class="instagram-card-input" placeholder="Escreva um comentário..." aria-label="Adicionar comentário">
-                    <button class="instagram-card-send-btn">Publicar</button>
-                </div>
-            `;
+    let modalMediaItems = [];
+    let modalMediaIndex = 0;
+    let lastTriggerBtn = null;
 
-            // Like event
-            const likeBtn = card.querySelector('.like-btn');
-            likeBtn.addEventListener('click', () => {
-                post.liked = !post.liked;
-                if (post.liked) {
-                    post.likes++;
-                    likeBtn.classList.add('liked');
-                    likeBtn.textContent = '❤️';
-                } else {
-                    post.likes--;
-                    likeBtn.classList.remove('liked');
-                    likeBtn.textContent = '🤍';
-                }
-                card.querySelector('.instagram-card-likes').textContent = `${post.likes} curtidas`;
-            });
+    function isSafeUrl(url) {
+        return typeof url === 'string' && /^https?:\/\//i.test(url.trim());
+    }
 
-            // Comment events
-            const sendBtn = card.querySelector('.instagram-card-send-btn');
-            const input = card.querySelector('.instagram-card-input');
-            
-            const handleCommentSubmit = () => {
-                const text = input.value.trim();
-                if (text === '') return;
+    function isVideoUrl(url) {
+        return typeof url === 'string' && /\.(mp4|mov|webm)(\?|$)/i.test(url);
+    }
 
-                // Add comment
-                post.comments.push({ author: 'Você', text: text });
-                
-                // Move this post to the top of the array!
-                const postIndex = postsData.findIndex(p => p.id === post.id);
-                if (postIndex > -1) {
-                    postsData.splice(postIndex, 1);
-                    postsData.unshift(post); // Insert at index 0
-                }
+    function formatPostDate(timestamp) {
+        if (!timestamp) return '';
+        const isoFixed = String(timestamp).replace(/([+-]\d{2})(\d{2})$/, '$1:$2');
+        const date = new Date(isoFixed);
+        if (Number.isNaN(date.getTime())) return '';
+        return new Intl.DateTimeFormat('pt-BR', {
+            day: '2-digit',
+            month: '2-digit',
+            year: 'numeric',
+            timeZone: 'America/Sao_Paulo'
+        }).format(date);
+    }
 
-                // Highlight this card and scroll to front
-                highlightedCardId = post.id;
-                currentPosition = 0;
-                track.style.transform = `translateX(0px)`;
-                
-                // Re-render and apply transitions
-                renderCarousel();
+    function cleanInvalidValue(val) {
+        if (val === undefined || val === null) return '';
+        const cleaned = String(val).trim();
+        if (!cleaned || /^(undefined|null)$/i.test(cleaned)) return '';
+        return cleaned;
+    }
 
-                // Clear highlights after animation ends
-                setTimeout(() => {
-                    const activeCard = track.querySelector(`.instagram-card[data-id="${post.id}"]`);
-                    if (activeCard) activeCard.classList.remove('highlight');
-                    highlightedCardId = null;
-                }, 1500);
+    function stripEdgeSymbols(str) {
+        return String(str || '')
+            .replace(/^[\s\uFE0F\u200D\u2600-\u27BF\p{Extended_Pictographic}]+/gu, '')
+            .replace(/[\s\uFE0F\u200D\u2600-\u27BF\p{Extended_Pictographic}]+$/gu, '')
+            .trim();
+    }
+
+    function isOnlyHashtags(line) {
+        return /^(?:#[^\s#]+[\s,]*)+$/u.test(line.trim());
+    }
+
+    function matchLabel(line) {
+        const estiloMatch = line.match(/^estilo\s*:\s*(.*)$/i);
+        if (estiloMatch) return { key: 'estilo', value: cleanInvalidValue(estiloMatch[1]) };
+        const tamanhoMatch = line.match(/^tamanho\s*:\s*(.*)$/i);
+        if (tamanhoMatch) return { key: 'tamanho', value: cleanInvalidValue(tamanhoMatch[1]) };
+        const localMatch = line.match(/^local(?:\s+do\s+corpo)?\s*:\s*(.*)$/i);
+        if (localMatch) return { key: 'local', value: cleanInvalidValue(localMatch[1]) };
+        return null;
+    }
+
+    function truncateWords(text, maxChars) {
+        const clean = String(text || '').replace(/\s+/g, ' ').trim();
+        if (clean.length <= maxChars) return clean;
+        const slice = clean.slice(0, maxChars + 1);
+        const lastSpace = slice.lastIndexOf(' ');
+        if (lastSpace > 0) {
+            return slice.slice(0, lastSpace).replace(/[,;:\-–—]+$/, '').trim();
+        }
+        return clean.slice(0, maxChars).trim();
+    }
+
+    function extractTitleCandidate(firstLine) {
+        let s = firstLine.replace(/(?:\s+#[^\s#]+)+\s*$/g, '').trim();
+        s = stripEdgeSymbols(s);
+        if (!s || isOnlyHashtags(s)) return '';
+        if (s.length > 65) {
+            const firstSentence = s.match(/^(.{12,}?[.!?])(?:\s|$)/);
+            if (firstSentence) {
+                s = firstSentence[1].trim();
+            }
+        }
+        return s;
+    }
+
+    function parseCaption(rawCaption) {
+        const normalized = String(rawCaption || '').replace(/\r\n?/g, '\n');
+        const trimmedFull = normalized.trim();
+        if (!trimmedFull) {
+            return {
+                hasRealTitle: false,
+                title: 'Trabalho de Paulo Marcus',
+                preCaption: '',
+                estilo: '',
+                tamanho: '',
+                local: '',
+                fullCaption: ''
             };
+        }
 
-            sendBtn.addEventListener('click', handleCommentSubmit);
-            input.addEventListener('keypress', (e) => {
-                if (e.key === 'Enter') handleCommentSubmit();
-            });
+        const blankMatch = normalized.match(/\n\s*\n/);
+        const headerBlock = blankMatch ? normalized.slice(0, blankMatch.index) : normalized;
+        const headerLines = headerBlock.split('\n').map(l => l.trim()).filter(Boolean);
 
-            track.appendChild(card);
+        const labels = { estilo: '', tamanho: '', local: '' };
+        const seenLabels = { estilo: false, tamanho: false, local: false };
+
+        headerLines.forEach(line => {
+            const matched = matchLabel(line);
+            if (matched && !seenLabels[matched.key]) {
+                seenLabels[matched.key] = true;
+                labels[matched.key] = matched.value;
+            }
         });
+
+        let hasRealTitle = false;
+        let title = 'Trabalho de Paulo Marcus';
+        let preCaption = '';
+
+        if (headerLines.length > 0 && !matchLabel(headerLines[0]) && !isOnlyHashtags(headerLines[0])) {
+            const candidate = extractTitleCandidate(headerLines[0]);
+            if (candidate && !/^(undefined|null)$/i.test(candidate)) {
+                hasRealTitle = true;
+                title = candidate;
+            }
+        }
+
+        if (hasRealTitle && headerLines.length >= 2) {
+            const secondLine = headerLines[1];
+            if (!matchLabel(secondLine) && !isOnlyHashtags(secondLine)) {
+                let pre = stripEdgeSymbols(secondLine.replace(/^["“”'«»]+|["“”'«»]+$/g, '').trim());
+                if (pre && !/^(undefined|null)$/i.test(pre)) {
+                    if (pre.length > 90) {
+                        const firstSentence = pre.match(/^(.{10,90}?[.!?])(?:\s|$)/);
+                        pre = firstSentence ? firstSentence[1].trim() : truncateWords(pre, 90);
+                    }
+                    preCaption = pre;
+                }
+            }
+        }
+
+        return {
+            hasRealTitle,
+            title,
+            preCaption,
+            estilo: labels.estilo,
+            tamanho: labels.tamanho,
+            local: labels.local,
+            fullCaption: trimmedFull
+        };
     }
 
-    // Carousel buttons navigation
-    if (prevBtn && nextBtn) {
-        prevBtn.addEventListener('click', () => {
-            const maxScroll = track.scrollWidth - track.parentElement.clientWidth;
-            currentPosition = Math.max(currentPosition - cardWidth, 0);
-            track.style.transform = `translateX(-${currentPosition}px)`;
-        });
+    function buildWhatsAppUrl(parsed, dateStr, permalink) {
+        const metaComma = [parsed.estilo, parsed.tamanho, parsed.local].filter(Boolean).join(', ');
+        let detailLine = '';
+        if (parsed.hasRealTitle) {
+            const titleForMsg = truncateWords(parsed.title, 70);
+            detailLine = metaComma ? `“${titleForMsg}” — ${metaComma}` : `“${titleForMsg}”`;
+        } else {
+            detailLine = `Vi um trabalho seu no site (post de ${dateStr || 'seu Instagram'})`;
+            if (metaComma) detailLine += ` — ${metaComma}`;
+        }
 
-        nextBtn.addEventListener('click', () => {
-            const maxScroll = track.scrollWidth - track.parentElement.clientWidth;
-            currentPosition = Math.min(currentPosition + cardWidth, maxScroll > 0 ? maxScroll : 0);
-            track.style.transform = `translateX(-${currentPosition}px)`;
-        });
+        const lines = [
+            'Olá, Paulo! Vi essa tatuagem no seu site e quero um orçamento parecido:',
+            '',
+            detailLine
+        ];
+        if (isSafeUrl(permalink)) {
+            lines.push(`Post: ${permalink}`);
+        }
+        lines.push('', 'Pode me passar valor e disponibilidade?');
+
+        return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
     }
 
-    // Carrega o feed do Instagram dinamicamente via Behold
-    const BEHOLD_FEED_URL = 'https://feeds.behold.so/0h0K6THpbYJmqqJJRfPY';
-    fetch(BEHOLD_FEED_URL, { cache: 'no-store' })
-        .then(response => {
-            if (!response.ok) throw new Error('Não foi possível carregar o feed do Instagram.');
-            return response.json();
-        })
-        .then(data => {
-            const rawPosts = Array.isArray(data) ? data : (data.posts || data.data || []);
-            const normalized = rawPosts
-                .map((p, index) => {
-                    const sizes = p.sizes || {};
-                    const imageUrl = (sizes.medium && sizes.medium.mediaUrl) || p.mediaUrl || p.thumbnailUrl || p.image || '';
-                    if (!imageUrl) return null;
-                    return {
-                        id: p.id || `behold-${index + 1}`,
-                        image: imageUrl,
-                        likes: typeof p.likeCount === 'number' ? p.likeCount : (typeof p.likes === 'number' ? p.likes : 0),
-                        liked: false,
-                        caption: String(p.caption || ''),
-                        permalink: p.permalink || '',
-                        timestamp: p.timestamp || '',
-                        comments: Array.isArray(p.comments) ? p.comments : []
-                    };
+    function extractMedia(post) {
+        const sizes = post.sizes || {};
+        const fallbackImg = (sizes.large && sizes.large.mediaUrl) ||
+            (sizes.medium && sizes.medium.mediaUrl) ||
+            (sizes.small && sizes.small.mediaUrl) ||
+            post.thumbnailUrl ||
+            (!isVideoUrl(post.mediaUrl) ? post.mediaUrl : '');
+
+        let cardImage = fallbackImg;
+        const children = Array.isArray(post.children) ? post.children : [];
+        if (!cardImage && children.length > 0) {
+            const c0 = children[0];
+            const cSizes = c0.sizes || {};
+            cardImage = (cSizes.large && cSizes.large.mediaUrl) ||
+                (cSizes.medium && cSizes.medium.mediaUrl) ||
+                c0.thumbnailUrl ||
+                (!isVideoUrl(c0.mediaUrl) ? c0.mediaUrl : '');
+        }
+
+        let mediaItems = [];
+        if (children.length > 0) {
+            mediaItems = children
+                .map(c => {
+                    const cSizes = c.sizes || {};
+                    const isVid = c.mediaType === 'VIDEO' || isVideoUrl(c.mediaUrl);
+                    const poster = (cSizes.large && cSizes.large.mediaUrl) ||
+                        (cSizes.medium && cSizes.medium.mediaUrl) ||
+                        c.thumbnailUrl ||
+                        cardImage;
+                    const src = isVid
+                        ? (c.mediaUrl || poster)
+                        : ((cSizes.full && cSizes.full.mediaUrl) || (cSizes.large && cSizes.large.mediaUrl) || (cSizes.medium && cSizes.medium.mediaUrl) || c.mediaUrl || poster);
+                    if (!isSafeUrl(src)) return null;
+                    return { type: isVid && isVideoUrl(src) ? 'video' : 'image', src, poster };
                 })
                 .filter(Boolean);
+        }
 
-            if (normalized.length > 0) {
-                postsData = normalized;
+        if (mediaItems.length === 0 && isSafeUrl(cardImage)) {
+            const isVid = post.mediaType === 'VIDEO' || isVideoUrl(post.mediaUrl);
+            const fullSrc = isVid
+                ? (post.mediaUrl || cardImage)
+                : ((sizes.full && sizes.full.mediaUrl) || (sizes.large && sizes.large.mediaUrl) || (sizes.medium && sizes.medium.mediaUrl) || post.mediaUrl || cardImage);
+            mediaItems = [{
+                type: isVid && isVideoUrl(fullSrc) ? 'video' : 'image',
+                src: isSafeUrl(fullSrc) ? fullSrc : cardImage,
+                poster: cardImage
+            }];
+        }
+
+        return { cardImage, mediaItems };
+    }
+
+    function normalizePost(post) {
+        if (!post || typeof post !== 'object') return null;
+        const { cardImage, mediaItems } = extractMedia(post);
+        if (!isSafeUrl(cardImage)) return null;
+
+        const parsed = parseCaption(post.caption);
+        const dateStr = formatPostDate(post.timestamp);
+        const permalink = isSafeUrl(post.permalink) ? post.permalink.trim() : '';
+        const metaLine = [parsed.estilo, parsed.tamanho, parsed.local].filter(Boolean).join(' · ');
+        const waUrl = buildWhatsAppUrl(parsed, dateStr, permalink);
+
+        let altText = parsed.hasRealTitle ? `Tatuagem ${truncateWords(parsed.title, 60)}` : 'Tatuagem de Paulo Marcus';
+        if (parsed.estilo) altText += `, ${parsed.estilo.toLowerCase()}`;
+        if (parsed.local) altText += `, no ${parsed.local.toLowerCase()}`;
+
+        return {
+            id: post.id || permalink || cardImage,
+            cardImage,
+            mediaItems,
+            title: parsed.title,
+            hasRealTitle: parsed.hasRealTitle,
+            dateStr,
+            metaLine,
+            preCaption: parsed.preCaption,
+            fullCaption: parsed.fullCaption,
+            permalink,
+            waUrl,
+            altText
+        };
+    }
+
+    function fitTitleToTwoLines(el, fullText) {
+        const initial = truncateWords(fullText, 64);
+        el.textContent = initial;
+        const computed = window.getComputedStyle(el);
+        const lineHeight = parseFloat(computed.lineHeight) || (parseFloat(computed.fontSize) * 1.3) || 24;
+        const maxHeight = lineHeight * 2 + 3;
+        if (el.scrollHeight <= maxHeight) return;
+
+        const words = initial.split(/\s+/);
+        while (words.length > 1 && el.scrollHeight > maxHeight) {
+            words.pop();
+            el.textContent = words.join(' ').replace(/[,;:\-–—]+$/, '').trim();
+        }
+    }
+
+    function renderModalSlide() {
+        if (!modalMedia || !modalMediaItems.length) return;
+        const item = modalMediaItems[modalMediaIndex];
+        modalMedia.innerHTML = '';
+
+        if (item.type === 'video') {
+            const video = document.createElement('video');
+            video.src = item.src;
+            if (isSafeUrl(item.poster)) video.poster = item.poster;
+            video.controls = true;
+            video.playsInline = true;
+            modalMedia.appendChild(video);
+        } else {
+            const img = document.createElement('img');
+            img.src = item.src;
+            img.alt = modalTitle ? modalTitle.textContent : 'Tatuagem de Paulo Marcus';
+            modalMedia.appendChild(img);
+        }
+
+        const hasMultiple = modalMediaItems.length > 1;
+        if (modalPrev) modalPrev.hidden = !hasMultiple;
+        if (modalNext) modalNext.hidden = !hasMultiple;
+        if (modalCounter) {
+            modalCounter.hidden = !hasMultiple;
+            if (hasMultiple) {
+                modalCounter.textContent = `${modalMediaIndex + 1} / ${modalMediaItems.length}`;
             }
-            renderCarousel();
-        })
-        .catch(err => {
-            console.warn('Usando feed de backup local:', err.message);
-            renderCarousel();
+        }
+    }
+
+    function openModal(item, triggerBtn) {
+        if (!modal) return;
+        lastTriggerBtn = triggerBtn || null;
+        modalMediaItems = item.mediaItems.length ? item.mediaItems : [{ type: 'image', src: item.cardImage }];
+        modalMediaIndex = 0;
+
+        if (modalTitle) modalTitle.textContent = item.title;
+        if (modalDate) {
+            modalDate.textContent = item.dateStr;
+            modalDate.hidden = !item.dateStr;
+        }
+        if (modalMeta) {
+            modalMeta.textContent = item.metaLine;
+            modalMeta.hidden = !item.metaLine;
+        }
+        if (modalCaption) {
+            modalCaption.textContent = item.fullCaption;
+            modalCaption.hidden = !item.fullCaption;
+        }
+        if (modalBudget) {
+            modalBudget.href = item.waUrl;
+        }
+        if (modalIg) {
+            if (item.permalink) {
+                modalIg.href = item.permalink;
+                modalIg.hidden = false;
+            } else {
+                modalIg.hidden = true;
+            }
+        }
+
+        renderModalSlide();
+        modal.hidden = false;
+        document.body.style.overflow = 'hidden';
+        if (modalClose) modalClose.focus({ preventScroll: true });
+    }
+
+    function closeModal() {
+        if (!modal || modal.hidden) return;
+        modal.hidden = true;
+        if (modalMedia) modalMedia.innerHTML = '';
+        document.body.style.overflow = '';
+        if (lastTriggerBtn && typeof lastTriggerBtn.focus === 'function') {
+            lastTriggerBtn.focus({ preventScroll: true });
+        }
+    }
+
+    if (modal) {
+        modal.querySelectorAll('[data-modal-close]').forEach(el => {
+            el.addEventListener('click', closeModal);
         });
+        if (modalClose) modalClose.addEventListener('click', closeModal);
+        if (modalPrev) {
+            modalPrev.addEventListener('click', () => {
+                if (modalMediaItems.length < 2) return;
+                modalMediaIndex = (modalMediaIndex - 1 + modalMediaItems.length) % modalMediaItems.length;
+                renderModalSlide();
+            });
+        }
+        if (modalNext) {
+            modalNext.addEventListener('click', () => {
+                if (modalMediaItems.length < 2) return;
+                modalMediaIndex = (modalMediaIndex + 1) % modalMediaItems.length;
+                renderModalSlide();
+            });
+        }
+        document.addEventListener('keydown', (e) => {
+            if (modal.hidden) return;
+            if (e.key === 'Escape') closeModal();
+            if (e.key === 'ArrowLeft' && modalMediaItems.length > 1) {
+                modalMediaIndex = (modalMediaIndex - 1 + modalMediaItems.length) % modalMediaItems.length;
+                renderModalSlide();
+            }
+            if (e.key === 'ArrowRight' && modalMediaItems.length > 1) {
+                modalMediaIndex = (modalMediaIndex + 1) % modalMediaItems.length;
+                renderModalSlide();
+            }
+        });
+    }
+
+    function renderPortfolio(rawPosts) {
+        if (!portfolioGrid) return;
+        const items = (rawPosts || []).map(normalizePost).filter(Boolean);
+        if (!items.length) return;
+
+        const frag = document.createDocumentFragment();
+        const titleElements = [];
+
+        items.forEach(item => {
+            const card = document.createElement('article');
+            card.className = 'portfolio-card';
+
+            const mediaWrap = document.createElement('div');
+            mediaWrap.className = 'portfolio-card-media';
+
+            const mediaBtn = document.createElement('button');
+            mediaBtn.type = 'button';
+            mediaBtn.className = 'portfolio-card-media-btn';
+            mediaBtn.setAttribute('aria-label', `Ampliar ${item.title}`);
+
+            const img = document.createElement('img');
+            img.src = item.cardImage;
+            img.alt = item.altText;
+            img.loading = 'lazy';
+            mediaBtn.appendChild(img);
+            mediaBtn.addEventListener('click', () => openModal(item, mediaBtn));
+            mediaWrap.appendChild(mediaBtn);
+            card.appendChild(mediaWrap);
+
+            const body = document.createElement('div');
+            body.className = 'portfolio-card-body';
+
+            const head = document.createElement('div');
+            head.className = 'portfolio-card-head';
+
+            const h3 = document.createElement('h3');
+            h3.className = 'portfolio-card-title';
+            h3.textContent = item.title;
+            head.appendChild(h3);
+            titleElements.push({ el: h3, text: item.title });
+
+            if (item.dateStr) {
+                const time = document.createElement('time');
+                time.className = 'portfolio-card-date';
+                time.textContent = item.dateStr;
+                head.appendChild(time);
+            }
+            body.appendChild(head);
+
+            if (item.metaLine) {
+                const meta = document.createElement('p');
+                meta.className = 'portfolio-card-meta';
+                meta.textContent = item.metaLine;
+                body.appendChild(meta);
+            }
+
+            if (item.preCaption) {
+                const pre = document.createElement('p');
+                pre.className = 'portfolio-card-pre';
+                pre.textContent = `“${item.preCaption}”`;
+                body.appendChild(pre);
+            }
+
+            const actionWrap = document.createElement('div');
+            actionWrap.className = 'portfolio-card-action';
+
+            const budgetBtn = document.createElement('a');
+            budgetBtn.className = 'portfolio-budget-btn';
+            budgetBtn.href = item.waUrl;
+            budgetBtn.target = '_blank';
+            budgetBtn.rel = 'noopener noreferrer';
+            budgetBtn.textContent = 'Pedir orçamento dessa ideia';
+            actionWrap.appendChild(budgetBtn);
+            body.appendChild(actionWrap);
+
+            card.appendChild(body);
+            frag.appendChild(card);
+        });
+
+        portfolioGrid.innerHTML = '';
+        portfolioGrid.appendChild(frag);
+        titleElements.forEach(({ el, text }) => fitTitleToTwoLines(el, text));
+    }
+
+    if (portfolioGrid) {
+        fetch(BEHOLD_FEED_URL, { cache: 'no-store' })
+            .then(response => {
+                if (!response.ok) throw new Error('Erro ao buscar feed Behold');
+                return response.json();
+            })
+            .then(data => {
+                const posts = Array.isArray(data) ? data : (data.posts || data.data || []);
+                if (!posts.length) throw new Error('Feed Behold vazio');
+                renderPortfolio(posts);
+            })
+            .catch(() => {
+                renderPortfolio(FALLBACK_POSTS);
+            });
+    }
 });

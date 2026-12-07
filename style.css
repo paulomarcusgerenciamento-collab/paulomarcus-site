@@ -229,57 +229,203 @@ img {
     text-decoration-color: var(--color-accent);
 }
 
-.grid-gallery {
+.portfolio-section {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+.portfolio-section .section-header h2 {
+    color: #000000;
+}
+
+.portfolio-section .section-header p {
+    color: #444444;
+}
+
+.portfolio-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 1rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+    align-items: stretch;
 }
 
-.gallery-item {
-    position: relative;
+.portfolio-card {
+    background-color: #ffffff;
+    color: #000000;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 6px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
+    display: flex;
+    flex-direction: column;
     overflow: hidden;
-    border-radius: var(--border-radius);
-    aspect-ratio: 4/5;
-    background-color: var(--color-bg-secondary);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.gallery-item img {
+.portfolio-card:not(.is-skeleton):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.10);
+}
+
+.portfolio-card-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    background-color: #f3f3f3;
+    overflow: hidden;
+}
+
+.portfolio-card-media-btn {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+.portfolio-card-media-btn:focus-visible {
+    outline: 2px solid #000000;
+    outline-offset: -2px;
+}
+
+.portfolio-card-media img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    display: block;
+    transition: transform 0.45s ease;
 }
 
-.gallery-item .overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(0,0,0,0.4);
+.portfolio-card:hover .portfolio-card-media img {
+    transform: scale(1.03);
+}
+
+.portfolio-card-body {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    flex: 1;
+}
+
+.portfolio-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+}
+
+.portfolio-card-title {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #000000;
+    margin: 0;
+    word-break: normal;
+    overflow-wrap: break-word;
+}
+
+.portfolio-card-date {
+    font-size: 0.8rem;
+    color: #555555;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.portfolio-card-meta {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #222222;
+    line-height: 1.4;
+    margin: 0;
+}
+
+.portfolio-card-pre {
+    font-size: 0.9rem;
+    font-style: italic;
+    color: #333333;
+    line-height: 1.45;
+    margin: 0;
+}
+
+.portfolio-card-action {
+    margin-top: auto;
+    padding-top: 0.35rem;
+}
+
+.portfolio-budget-btn {
     display: flex;
     align-items: center;
     justify-content: center;
-    opacity: 0;
-    transition: var(--transition-smooth);
+    width: 100%;
+    min-height: 44px;
+    padding: 0.8rem 1rem;
+    background-color: #000000;
+    color: #ffffff;
+    border: 1px solid #000000;
+    border-radius: 4px;
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, opacity 0.2s ease;
 }
 
-.gallery-item:hover img {
-    transform: scale(1.05);
+.portfolio-budget-btn:hover {
+    background-color: #222222;
+    border-color: #222222;
+    color: #ffffff;
 }
 
-.gallery-item:hover .overlay {
-    opacity: 1;
+.portfolio-budget-btn:focus-visible {
+    outline: 2px solid #000000;
+    outline-offset: 2px;
 }
 
-.gallery-item .overlay span {
-    color: #fff;
-    font-family: var(--font-heading);
-    font-size: 1.5rem;
-    font-style: italic;
-    transform: translateY(20px);
-    transition: var(--transition-smooth);
+/* Skeleton placeholders to avoid layout shift */
+.portfolio-card.is-skeleton .portfolio-card-media,
+.portfolio-skeleton-line,
+.portfolio-skeleton-btn {
+    background: linear-gradient(90deg, #efefef 25%, #e6e6e6 50%, #efefef 75%);
+    background-size: 200% 100%;
+    animation: portfolioSkeleton 1.4s ease-in-out infinite;
 }
 
-.gallery-item:hover .overlay span {
-    transform: translateY(0);
+.portfolio-skeleton-line {
+    height: 16px;
+    border-radius: 3px;
+}
+
+.portfolio-skeleton-line.lg {
+    width: 78%;
+    height: 20px;
+}
+
+.portfolio-skeleton-line.sm {
+    width: 55%;
+}
+
+.portfolio-skeleton-btn {
+    margin-top: auto;
+    height: 44px;
+    border-radius: 4px;
+}
+
+@keyframes portfolioSkeleton {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+@media (max-width: 768px) {
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
 }
 
 /* ==========================================================================
@@ -513,270 +659,256 @@ img {
 }
 
 /* ==========================================================================
-   Instagram Feed Carousel & Cards (Premium)
+   Portfolio Lightbox Modal (Ampliação)
    ========================================================================== */
-.carousel-container {
-    position: relative;
-    max-width: 1200px;
-    margin: 3rem auto 0;
+.portfolio-modal[hidden] {
+    display: none;
+}
+
+.portfolio-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
     display: flex;
     align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
 }
 
-.carousel-track-wrapper {
-    overflow: hidden;
+.portfolio-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.78);
+    backdrop-filter: blur(4px);
+}
+
+.portfolio-modal-dialog {
+    position: relative;
+    z-index: 1;
+    background: #ffffff;
+    color: #000000;
     width: 100%;
-    padding: 1rem 0;
-}
-
-.carousel-track {
+    max-width: 960px;
+    max-height: 90vh;
+    border-radius: 8px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
     display: flex;
-    gap: 1.5rem;
-    transition: transform 0.5s ease-in-out;
+    flex-direction: column;
 }
 
-.carousel-btn {
-    background: var(--color-bg-glass);
-    border: 1px solid var(--color-border);
-    color: var(--color-text-main);
-    font-size: 1.5rem;
-    width: 50px;
-    height: 50px;
+.portfolio-modal-close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    z-index: 5;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    background: #ffffff;
+    color: #000000;
+    font-size: 1.5rem;
+    line-height: 1;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.portfolio-modal-close:hover {
+    background: #000000;
+    color: #ffffff;
+}
+
+.portfolio-modal-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    min-height: 0;
+    max-height: 90vh;
+}
+
+.portfolio-modal-stage {
+    position: relative;
+    background: #f5f5f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 320px;
+    max-height: 90vh;
+    overflow: hidden;
+}
+
+.portfolio-modal-media {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.portfolio-modal-media img,
+.portfolio-modal-media video {
+    max-width: 100%;
+    max-height: 85vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+.portfolio-modal-nav {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    z-index: 10;
-    backdrop-filter: blur(10px);
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-}
-
-.carousel-btn:hover {
-    background: var(--color-accent);
-    color: white;
-    border-color: var(--color-accent);
-    box-shadow: 0 4px 20px rgba(184, 134, 11, 0.4);
-}
-
-.prev-btn {
-    left: -25px;
-}
-
-.next-btn {
-    right: -25px;
-}
-
-@media (max-width: 1250px) {
-    .prev-btn { left: 10px; }
-    .next-btn { right: 10px; }
-}
-
-/* Instagram Card Design */
-.instagram-card {
-    background: white;
-    border: 1px solid var(--color-border);
-    border-radius: 8px;
-    width: 280px; /* Perfeitamente dimensionado para caber 4 na largura no desktop */
-    flex-shrink: 0;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.02);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-.instagram-card.highlight {
-    animation: cardHighlight 1.5s ease;
-}
-
-@keyframes cardHighlight {
-    0% { transform: scale(1); box-shadow: 0 5px 15px rgba(0,0,0,0.02); }
-    30% { transform: scale(1.05); box-shadow: 0 0 25px rgba(184, 134, 11, 0.3); border-color: var(--color-accent); }
-    100% { transform: scale(1); box-shadow: 0 5px 15px rgba(0,0,0,0.02); }
-}
-
-.instagram-card-header {
+    z-index: 3;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    background: rgba(255, 255, 255, 0.92);
+    color: #000000;
+    font-size: 1.1rem;
+    cursor: pointer;
     display: flex;
     align-items: center;
-    padding: 0.75rem;
-    gap: 0.5rem;
-    border-bottom: 1px solid var(--color-border-light);
+    justify-content: center;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.instagram-card-avatar {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 1.5px solid var(--color-accent);
+.portfolio-modal-nav[hidden] {
+    display: none;
 }
 
-.instagram-card-user-info {
+.portfolio-modal-nav:hover {
+    background: #000000;
+    color: #ffffff;
+}
+
+.portfolio-modal-nav.prev { left: 0.75rem; }
+.portfolio-modal-nav.next { right: 0.75rem; }
+
+.portfolio-modal-counter {
+    position: absolute;
+    bottom: 0.75rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.72);
+    color: #ffffff;
+    font-size: 0.75rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+}
+
+.portfolio-modal-counter[hidden] {
+    display: none;
+}
+
+.portfolio-modal-details {
+    padding: 2rem 1.75rem;
     display: flex;
     flex-direction: column;
-    line-height: 1.2;
-}
-
-.instagram-card-username {
-    font-weight: 700;
-    font-size: 0.85rem;
-    color: var(--color-text-main);
-    text-decoration: none;
-}
-
-.instagram-card-username:hover {
-    color: var(--color-accent);
-}
-
-.instagram-card-location {
-    font-size: 0.7rem;
-    color: var(--color-text-muted);
-}
-
-.instagram-card-image-wrapper {
-    position: relative;
-    width: 100%;
-    height: 280px;
-    overflow: hidden;
-    background: #f0f0f0;
-}
-
-.instagram-card-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.5s ease;
-}
-
-.instagram-card:hover .instagram-card-image {
-    transform: scale(1.03);
-}
-
-.instagram-card-actions {
-    display: flex;
-    padding: 0.75rem 0.75rem 0.5rem;
-    gap: 0.75rem;
-    font-size: 1.1rem;
-}
-
-.instagram-card-action-btn {
-    background: none;
-    border: none;
-    cursor: pointer;
-    color: var(--color-text-main);
-    padding: 0;
-    transition: transform 0.2s ease, color 0.2s ease;
-}
-
-.instagram-card-action-btn:hover {
-    transform: scale(1.2);
-}
-
-.instagram-card-action-btn.like-btn.liked {
-    color: #ed4956;
-    animation: heartBeat 0.3s ease;
-}
-
-@keyframes heartBeat {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.3); }
-    100% { transform: scale(1); }
-}
-
-.instagram-card-likes {
-    font-size: 0.8rem;
-    font-weight: 700;
-    padding: 0 0.75rem;
-    margin-bottom: 0.25rem;
-    color: var(--color-text-main);
-}
-
-.instagram-card-caption {
-    font-size: 0.8rem;
-    padding: 0 0.75rem;
-    margin-bottom: 0.5rem;
-    line-height: 1.4;
-    color: var(--color-text-main);
-}
-
-.instagram-card-caption-username {
-    font-weight: 700;
-    margin-right: 0.25rem;
-}
-
-.instagram-card-comments {
-    border-top: 1px solid var(--color-border-light);
-    padding: 0.5rem 0.75rem;
-    max-height: 110px;
+    gap: 0.9rem;
     overflow-y: auto;
-    background: #fafafa;
+    max-height: 90vh;
+}
+
+.portfolio-modal-heading {
     display: flex;
     flex-direction: column;
-    gap: 0.4rem;
-    scrollbar-width: thin;
-    scrollbar-color: #ddd transparent;
+    gap: 0.25rem;
+    padding-right: 2.25rem;
 }
 
-.instagram-card-comments::-webkit-scrollbar {
-    width: 4px;
-}
-.instagram-card-comments::-webkit-scrollbar-thumb {
-    background: #ddd;
-    border-radius: 2px;
-}
-
-.instagram-comment {
-    font-size: 0.75rem;
-    line-height: 1.3;
-    color: #444;
-    animation: fadeInComment 0.4s ease;
+.portfolio-modal-heading h3 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: #000000;
+    margin: 0;
 }
 
-@keyframes fadeInComment {
-    from { opacity: 0; transform: translateY(5px); }
-    to { opacity: 1; transform: translateY(0); }
+.portfolio-modal-date {
+    font-size: 0.85rem;
+    color: #555555;
 }
 
-.instagram-comment-author {
-    font-weight: 700;
-    margin-right: 0.25rem;
-    color: var(--color-text-main);
+.portfolio-modal-meta {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: #111111;
+    margin: 0;
 }
 
-.instagram-card-input-area {
+.portfolio-modal-meta[hidden] {
+    display: none;
+}
+
+.portfolio-modal-caption {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #222222;
+    white-space: pre-line;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    padding-top: 0.9rem;
+}
+
+.portfolio-modal-caption[hidden] {
+    display: none;
+}
+
+.portfolio-modal-actions {
+    margin-top: auto;
+    padding-top: 0.75rem;
     display: flex;
-    border-top: 1px solid var(--color-border-light);
-    padding: 0.5rem;
-    background: white;
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: stretch;
 }
 
-.instagram-card-input {
-    flex-grow: 1;
-    border: none;
-    outline: none;
-    font-size: 0.75rem;
-    padding: 0.25rem;
-    font-family: inherit;
+.portfolio-modal-ig {
+    font-size: 0.82rem;
+    color: #555555;
+    text-align: center;
+    text-decoration: underline;
+    align-self: center;
 }
 
-.instagram-card-send-btn {
-    background: none;
-    border: none;
-    color: var(--color-accent);
-    font-weight: 700;
-    font-size: 0.75rem;
-    cursor: pointer;
-    transition: color 0.2s ease;
-    padding: 0 0.5rem;
+.portfolio-modal-ig:hover {
+    color: #000000;
 }
 
-.instagram-card-send-btn:hover {
-    color: #9c720a;
+.portfolio-modal-ig[hidden] {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .portfolio-modal {
+        padding: 0.75rem;
+    }
+
+    .portfolio-modal-content {
+        grid-template-columns: 1fr;
+        overflow-y: auto;
+    }
+
+    .portfolio-modal-stage {
+        max-height: 48vh;
+        min-height: 240px;
+    }
+
+    .portfolio-modal-media img,
+    .portfolio-modal-media video {
+        max-height: 48vh;
+    }
+
+    .portfolio-modal-details {
+        padding: 1.25rem;
+        max-height: none;
+        overflow-y: visible;
+    }
 }
 
 /* ==========================================================================
