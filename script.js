@@ -1,36 +1,28 @@
 document.addEventListener('DOMContentLoaded', () => {
-    
     // 1. Navbar Scroll Effect
     const navbar = document.querySelector('.navbar');
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-            navbar.style.boxShadow = '0 4px 20px rgba(0,0,0,0.05)';
-            navbar.style.padding = '0.5rem 0';
-        } else {
-            navbar.style.boxShadow = 'none';
-            navbar.style.padding = '1rem 0';
-        }
-    });
+    if (navbar) {
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 40) {
+                navbar.classList.add('is-scrolled');
+            } else {
+                navbar.classList.remove('is-scrolled');
+            }
+        });
+    }
 
-    // 2. Accordion Logic for "Cuidados" Section
+    // 2. Accordion Logic for "Guia de Cicatrização"
     const accordionHeaders = document.querySelectorAll('.accordion-header');
-    
     accordionHeaders.forEach(header => {
-        header.addEventListener('click', function() {
-            // Toggle active class on header
+        header.addEventListener('click', function () {
             this.classList.toggle('active');
-            
-            // Get the content element
             const content = this.nextElementSibling;
-            
-            // Toggle max-height for animation
             if (content.style.maxHeight) {
                 content.style.maxHeight = null;
             } else {
-                content.style.maxHeight = content.scrollHeight + "px";
+                content.style.maxHeight = content.scrollHeight + 'px';
             }
-            
-            // Optional: Close other open accordions
+
             accordionHeaders.forEach(otherHeader => {
                 if (otherHeader !== this && otherHeader.classList.contains('active')) {
                     otherHeader.classList.remove('active');
@@ -42,27 +34,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 3. Scroll Reveal Animations (Intersection Observer)
     const fadeElements = document.querySelectorAll('.fade-up');
-    
-    const observerOptions = {
-        root: null,
-        rootMargin: '0px',
-        threshold: 0.15 // Triggers when 15% of element is visible
-    };
-    
-    const observer = new IntersectionObserver((entries, observer) => {
+    const observer = new IntersectionObserver((entries, obs) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('visible');
-                // Optional: Stop observing once it's visible to animate only once
-                observer.unobserve(entry.target);
+                obs.unobserve(entry.target);
             }
         });
-    }, observerOptions);
-    
-    fadeElements.forEach(el => {
-        observer.observe(el);
-    });
-    
+    }, { root: null, rootMargin: '0px', threshold: 0.12 });
+
+    fadeElements.forEach(el => observer.observe(el));
+
     // 4. Portfólio automático via Instagram (Behold)
     const BEHOLD_FEED_URL = 'https://feeds.behold.so/0h0K6THpbYJmqqJJRfPY';
     const WHATSAPP_NUMBER = '5573998413055';
@@ -101,6 +83,39 @@ document.addEventListener('DOMContentLoaded', () => {
                 large: { mediaUrl: 'https://behold.pictures/eyJ1IjoiY3RsYktLUVJRNk9OSnE1M0dTU3dBUVd5ZGFsMiIsImYiOiIwaDBLNlRIcGJZSm1xcUpKUmZQWSIsInAiOiIxODE3ODg1MDI0NTQwOTQ2NiIsImgiOiIxcG4xdDF0In0.jpg?class=originalLarge' }
             },
             caption: 'Delicadeza nos detalhes, personalidade na composição. ✨\n\nUma tattoo minimalista, com traços finos e elementos ornamentais que se encontram em uma composição leve e harmoniosa.\n\nÀs vezes, são os pequenos detalhes que fazem uma tatuagem se destacar. 🖤\n\nTem uma ideia de tattoo? Me chama no direct e vamos conversar sobre seu projeto.\n\nPaulo Marcus Tattoo\n\n#FinelineTattoo #TattooDelicada #PauloMarcusTattoo #OrçamentoTattoo'
+        },
+        {
+            id: '17876150613637562',
+            mediaType: 'IMAGE',
+            timestamp: '2026-11-21T19:44:35+0000',
+            permalink: 'https://www.instagram.com/p/DgBArzYhEr-/',
+            sizes: {
+                medium: { mediaUrl: 'https://behold.pictures/eyJ1IjoiY3RsYktLUVJRNk9OSnE1M0dTU3dBUVd5ZGFsMiIsImYiOiIwaDBLNlRIcGJZSm1xcUpKUmZQWSIsInAiOiIxNzg3NjE1MDYxMzYzNzU2MiIsImgiOiIxb3Q1YnN5In0.jpg?class=originalMedium' },
+                large: { mediaUrl: 'https://behold.pictures/eyJ1IjoiY3RsYktLUVJRNk9OSnE1M0dTU3dBUVd5ZGFsMiIsImYiOiIwaDBLNlRIcGJZSm1xcUpKUmZQWSIsInAiOiIxNzg3NjE1MDYxMzYzNzU2MiIsImgiOiIxb3Q1YnN5In0.jpg?class=originalLarge' }
+            },
+            caption: 'Alguns sentimentos são tão grandes que merecem ficar marcados para sempre. ❤️\n\nUma homenagem da Vitória para sua mãe, transformada em tatuagem. Um carinho que vai muito além de palavras e que agora ela carrega na pele, pertinho dela, todos os dias.\n\nPorque amor de mãe é assim: a gente leva no coração e, às vezes, também na pele. ❤️\n\nPaulo Marcus Tattoo\n\n#TatuagemComSignificado #AmorDeMãe #FineLine'
+        },
+        {
+            id: '18100121468344411',
+            mediaType: 'CAROUSEL_ALBUM',
+            timestamp: '2026-10-28T23:08:53+0000',
+            permalink: 'https://www.instagram.com/p/DfDk_hLEesU/',
+            sizes: {
+                medium: { mediaUrl: 'https://behold.pictures/eyJ1IjoiY3RsYktLUVJRNk9OSnE1M0dTU3dBUVd5ZGFsMiIsImYiOiIwaDBLNlRIcGJZSm1xcUpKUmZQWSIsInAiOiIxODEwMDEyMTQ2ODM0NDQxMSIsImgiOiIxZ3B3aW5rIn0.jpg?class=originalMedium' },
+                large: { mediaUrl: 'https://behold.pictures/eyJ1IjoiY3RsYktLUVJRNk9OSnE1M0dTU3dBUVd5ZGFsMiIsImYiOiIwaDBLNlRIcGJZSm1xcUpKUmZQWSIsInAiOiIxODEwMDEyMTQ2ODM0NDQxMSIsImgiOiIxZ3B3aW5rIn0.jpg?class=originalLarge' }
+            },
+            caption: '🖤 Uma nova história para uma tatuagem que já não representava o cliente.\n\nEsse trabalho começou com um desafio: cobrir uma tatuagem antiga que ele já não gostava.\n\nAntes de começar, sentamos, conversamos e analisamos as possibilidades para encontrar um desenho que funcionasse bem na cobertura, respeitando o espaço e aproveitando os elementos necessários para chegar ao melhor resultado.\n\nEstamos agora na terceira sessão, trabalhando nos detalhes e na evolução do projeto.\n\nUma cobertura exige planejamento, estratégia e paciência. Não é simplesmente esconder uma tatuagem antiga, mas encontrar uma solução que faça sentido para quem vai carregar esse desenho na pele.\n\nE seguimos evoluindo, sessão após sessão. 👊\n\n#CoverUp #CoberturaDeTatuagem #PauloMarcusTattoo'
+        },
+        {
+            id: '17942379816365096',
+            mediaType: 'IMAGE',
+            timestamp: '2026-10-21T21:17:17+0000',
+            permalink: 'https://www.instagram.com/p/DexWpvJO2Vy/',
+            sizes: {
+                medium: { mediaUrl: 'https://behold.pictures/eyJ1IjoiY3RsYktLUVJRNk9OSnE1M0dTU3dBUVd5ZGFsMiIsImYiOiIwaDBLNlRIcGJZSm1xcUpKUmZQWSIsInAiOiIxNzk0MjM3OTgxNjM2NTA5NiIsImgiOiIxcG4xYms0In0.jpg?class=originalMedium' },
+                large: { mediaUrl: 'https://behold.pictures/eyJ1IjoiY3RsYktLUVJRNk9OSnE1M0dTU3dBUVd5ZGFsMiIsImYiOiIwaDBLNlRIcGJZSm1xcUpKUmZQWSIsInAiOiIxNzk0MjM3OTgxNjM2NTA5NiIsImgiOiIxcG4xYms0In0.jpg?class=originalLarge' }
+            },
+            caption: '🖤 Uma homenagem que vai muito além da pele.\n\nExistem pessoas que partem, mas deixam marcas que o tempo jamais consegue apagar. Esta tatuagem representa o amor, a saudade e a conexão eterna entre Filipe e seu pai, José Resende. ❤️‍🩹\n\nUma lembrança carregada de significado, eternizada na pele para manter viva a memória de quem sempre fará parte da sua história.\n\nObrigado, Filipe, pela confiança em meu trabalho para eternizar uma homenagem tão especial. 🙏🏻🖤\n\nA saudade permanece, o amor é eterno e algumas histórias merecem ser eternizadas para sempre.\n\n🖋️ Retrato realista em preto e cinza.\n\n📍 Paulo Marcus Tattoo\n\n#PauloMarcusTattoo #RealismoBlackAndGrey #TatuagemRealista #TatuagemMemorial #HomenagemEterna TattooPortrait TattooBrasil ArteNaPele'
         }
     ];
 
@@ -186,13 +201,17 @@ document.addEventListener('DOMContentLoaded', () => {
         let s = firstLine.replace(/(?:\s+#[^\s#]+)+\s*$/g, '').trim();
         s = stripEdgeSymbols(s);
         if (!s || isOnlyHashtags(s)) return '';
-        if (s.length > 65) {
-            const firstSentence = s.match(/^(.{12,}?[.!?])(?:\s|$)/);
-            if (firstSentence) {
-                s = firstSentence[1].trim();
-            }
+        const firstSentence = s.match(/^(.+?[.!?])(?:\s|$)/);
+        if (firstSentence && s.length > firstSentence[1].trim().length) {
+            return firstSentence[1].trim();
         }
         return s;
+    }
+
+    function sanitizeModalCaption(text) {
+        const lines = String(text || '').replace(/\r\n?/g, '\n').split('\n');
+        const filtered = lines.filter(line => !/or[çc]amentos?\s+no\s+direct/i.test(line));
+        return filtered.join('\n').replace(/\n{3,}/g, '\n\n').trim();
     }
 
     function parseCaption(rawCaption) {
@@ -258,7 +277,7 @@ document.addEventListener('DOMContentLoaded', () => {
             estilo: labels.estilo,
             tamanho: labels.tamanho,
             local: labels.local,
-            fullCaption: trimmedFull
+            fullCaption: sanitizeModalCaption(trimmedFull)
         };
     }
 
@@ -266,8 +285,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const metaComma = [parsed.estilo, parsed.tamanho, parsed.local].filter(Boolean).join(', ');
         let detailLine = '';
         if (parsed.hasRealTitle) {
-            const titleForMsg = truncateWords(parsed.title, 70);
-            detailLine = metaComma ? `“${titleForMsg}” — ${metaComma}` : `“${titleForMsg}”`;
+            detailLine = metaComma ? `“${parsed.title}” — ${metaComma}` : `“${parsed.title}”`;
         } else {
             detailLine = `Vi um trabalho seu no site (post de ${dateStr || 'seu Instagram'})`;
             if (metaComma) detailLine += ` — ${metaComma}`;
@@ -350,7 +368,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const metaLine = [parsed.estilo, parsed.tamanho, parsed.local].filter(Boolean).join(' · ');
         const waUrl = buildWhatsAppUrl(parsed, dateStr, permalink);
 
-        let altText = parsed.hasRealTitle ? `Tatuagem ${truncateWords(parsed.title, 60)}` : 'Tatuagem de Paulo Marcus';
+        let altText = parsed.hasRealTitle ? `Tatuagem ${parsed.title}` : 'Tatuagem de Paulo Marcus';
         if (parsed.estilo) altText += `, ${parsed.estilo.toLowerCase()}`;
         if (parsed.local) altText += `, no ${parsed.local.toLowerCase()}`;
 
@@ -368,21 +386,6 @@ document.addEventListener('DOMContentLoaded', () => {
             waUrl,
             altText
         };
-    }
-
-    function fitTitleToTwoLines(el, fullText) {
-        const initial = truncateWords(fullText, 64);
-        el.textContent = initial;
-        const computed = window.getComputedStyle(el);
-        const lineHeight = parseFloat(computed.lineHeight) || (parseFloat(computed.fontSize) * 1.3) || 24;
-        const maxHeight = lineHeight * 2 + 3;
-        if (el.scrollHeight <= maxHeight) return;
-
-        const words = initial.split(/\s+/);
-        while (words.length > 1 && el.scrollHeight > maxHeight) {
-            words.pop();
-            el.textContent = words.join(' ').replace(/[,;:\-–—]+$/, '').trim();
-        }
     }
 
     function renderModalSlide() {
@@ -501,7 +504,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!items.length) return;
 
         const frag = document.createDocumentFragment();
-        const titleElements = [];
 
         items.forEach(item => {
             const card = document.createElement('article');
@@ -534,7 +536,6 @@ document.addEventListener('DOMContentLoaded', () => {
             h3.className = 'portfolio-card-title';
             h3.textContent = item.title;
             head.appendChild(h3);
-            titleElements.push({ el: h3, text: item.title });
 
             if (item.dateStr) {
                 const time = document.createElement('time');
@@ -576,13 +577,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         portfolioGrid.innerHTML = '';
         portfolioGrid.appendChild(frag);
-        const refitAllTitles = () => titleElements.forEach(({ el, text }) => fitTitleToTwoLines(el, text));
-        refitAllTitles();
-        let resizeTimer;
-        window.addEventListener('resize', () => {
-            clearTimeout(resizeTimer);
-            resizeTimer = setTimeout(refitAllTitles, 120);
-        });
     }
 
     if (portfolioGrid) {
