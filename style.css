@@ -142,6 +142,10 @@ ul {
     pointer-events: none;
 }
 
+.watermark-word.is-long + .watermark-cursive {
+    left: 8%;
+}
+
 .serif-title {
     font-family: var(--font-serif);
     font-weight: 400;
@@ -1026,6 +1030,10 @@ ul {
         left: 22%;
         bottom: 0;
         font-size: clamp(5.5rem, 8.5vw, 8rem);
+    }
+
+    .watermark-word.is-long + .watermark-cursive {
+        left: 22%;
     }
 
     .split-content .watermark-word {
