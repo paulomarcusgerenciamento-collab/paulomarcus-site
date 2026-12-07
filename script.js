@@ -576,7 +576,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
         portfolioGrid.innerHTML = '';
         portfolioGrid.appendChild(frag);
-        titleElements.forEach(({ el, text }) => fitTitleToTwoLines(el, text));
+        const refitAllTitles = () => titleElements.forEach(({ el, text }) => fitTitleToTwoLines(el, text));
+        refitAllTitles();
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(refitAllTitles, 120);
+        });
     }
 
     if (portfolioGrid) {
