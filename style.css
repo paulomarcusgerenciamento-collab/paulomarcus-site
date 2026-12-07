@@ -244,51 +244,91 @@ ul {
 }
 
 /* ==========================================================================
-   Hero (Foto fineline P&B + "Traço fino," + "história" em linha própria)
+   Hero (Fundo do estúdio quase sumindo + todo texto centralizado)
    ========================================================================== */
 .hero {
-    padding: 3rem 0 5rem;
+    position: relative;
+    padding: 4.75rem 0 5.5rem;
     background-color: var(--bg-cream);
-    overflow-x: clip;
+    overflow: hidden;
 }
 
-.hero-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.hero-bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 45%;
+    filter: grayscale(100%) contrast(0.95);
+    opacity: 0.18;
+    display: block;
+}
+
+.hero-bg-veil {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(180deg, rgba(251, 249, 244, 0.72) 0%, rgba(251, 249, 244, 0.34) 48%, rgba(251, 249, 244, 0.8) 100%),
+        radial-gradient(ellipse at center, rgba(251, 249, 244, 0.42) 0%, rgba(251, 249, 244, 0.18) 72%);
+}
+
+.hero-inner {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-copy {
+    max-width: 780px;
+    margin: 0 auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
     align-items: center;
+}
+
+.hero-copy .watermark-lockup {
+    display: inline-block;
+    width: auto;
+    max-width: 100%;
+    text-align: center;
+}
+
+.hero-copy .watermark-word {
+    font-size: clamp(3.4rem, 15.5vw, 8.8rem);
+}
+
+.hero-copy .watermark-cursive {
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 0.05rem;
+    font-size: clamp(2.8rem, 10vw, 5.2rem);
 }
 
 .hero-lead {
     font-weight: 300;
     font-size: 1.05rem;
     color: var(--ink-soft);
-    max-width: 44ch;
-    margin-bottom: 2rem;
+    max-width: 48ch;
+    margin: 0 auto 2rem;
+    text-align: center;
+}
+
+.hero-actions {
+    width: 100%;
+    display: flex;
+    justify-content: center;
 }
 
 .hero-actions .btn-dark {
     width: 100%;
-}
-
-.hero-media {
-    margin: 0;
-}
-
-.hero-photo-frame {
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    overflow: hidden;
-    border-radius: var(--radius);
-    border: 1px solid var(--ink-line);
-    background-color: var(--bg-cream);
-}
-
-.hero-photo-frame img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
+    max-width: 300px;
 }
 
 /* ==========================================================================
@@ -987,14 +1027,6 @@ ul {
         font-size: clamp(3.4rem, 5.2vw, 4.8rem);
     }
 
-    .hero-copy .watermark-word {
-        font-size: clamp(4.6rem, 7.2vw, 7.2rem);
-    }
-
-    .hero-copy .watermark-cursive {
-        font-size: clamp(3rem, 4.6vw, 4.2rem);
-    }
-
     .split-content .watermark-word {
         font-size: clamp(4.2rem, 6.2vw, 6.4rem);
     }
@@ -1004,16 +1036,24 @@ ul {
     }
 
     .hero {
-        padding: 4.5rem 0 7rem;
+        padding: 6.5rem 0 7.5rem;
     }
 
-    .hero-grid {
-        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-        gap: 4.5rem;
+    .hero-copy .watermark-word {
+        font-size: clamp(5.4rem, 9.5vw, 8.8rem);
+    }
+
+    .hero-copy .watermark-cursive {
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 0;
+        font-size: clamp(3.6rem, 5.8vw, 5.2rem);
     }
 
     .hero-actions .btn-dark {
         width: auto;
+        max-width: none;
+        padding: 0.85rem 2rem;
     }
 
     .portfolio-grid {
