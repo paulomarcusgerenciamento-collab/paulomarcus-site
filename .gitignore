@@ -1,0 +1,8 @@
+# Track only website files; ignore all n8n, automation, and scratch files
+*
+!.gitignore
+!index.html
+!style.css
+!script.js
+!imagens/
+!imagens/**

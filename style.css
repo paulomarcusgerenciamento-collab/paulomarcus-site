@@ -1,0 +1,833 @@
+/* ==========================================================================
+   CSS Custom Properties & Reset
+   ========================================================================== */
+:root {
+    --color-bg-primary: #FAFAF8;     /* Off-white elegante */
+    --color-bg-secondary: #EFEFEA;   /* Taupe clarinho para seções alternadas */
+    --color-text-main: #2A2A2A;      /* Quase preto, mais suave */
+    --color-text-muted: #5C5C55;     /* Cinza/Taupe médio */
+    --color-accent: #A69D8D;         /* Dourado pálido/Taupe chic */
+    --color-accent-hover: #8C8476;
+    
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Outfit', sans-serif;
+    
+    --transition-smooth: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --border-radius: 4px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    color: var(--color-text-main);
+    margin-bottom: 1rem;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition-smooth);
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ==========================================================================
+   Layout Helpers
+   ========================================================================== */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.section-padding {
+    padding: 6rem 0;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.mt-4 { margin-top: 3rem; }
+.bg-light { background-color: var(--color-bg-secondary); }
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.btn-primary, .btn-outline {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    font-size: 1rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.btn-primary {
+    background-color: var(--color-text-main);
+    color: var(--color-bg-primary);
+    border: 1px solid var(--color-text-main);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-main);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--color-text-main);
+    border: 1px solid var(--color-text-main);
+}
+
+.btn-outline:hover {
+    background-color: var(--color-text-main);
+    color: var(--color-bg-primary);
+}
+
+/* ==========================================================================
+   Navbar
+   ========================================================================== */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background-color: rgba(250, 250, 248, 0.95);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    transition: var(--transition-smooth);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-logo img {
+    height: 65px; /* Tamanho ligeiramente maior para melhor leitura, ainda perfeitamente contido */
+    width: auto;
+    display: block;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links a {
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 400;
+}
+
+.nav-links a:hover {
+    color: var(--color-accent);
+}
+
+.nav-cta {
+    padding: 0.5rem 1.5rem;
+    font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   Hero Section
+   ========================================================================== */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 2rem;
+    background: linear-gradient(to bottom, rgba(250,250,248,1) 0%, rgba(239,239,234,0.5) 100%);
+    margin-top: 0;
+}
+
+.hero-content {
+    max-width: 800px;
+    margin-top: 60px; /* compensar navbar */
+}
+
+.hero h1 {
+    font-size: clamp(3rem, 5vw, 5rem);
+    margin-bottom: 1.5rem;
+    line-height: 1.1;
+    font-style: italic;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    color: var(--color-text-muted);
+    margin-bottom: 2.5rem;
+    max-width: 600px;
+    margin-inline: auto;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+/* ==========================================================================
+   Portfolio Section
+   ========================================================================== */
+.section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.section-header h2 {
+    font-size: 2.5rem;
+    font-style: italic;
+}
+
+.section-header p {
+    color: var(--color-text-muted);
+}
+
+.section-header a {
+    color: var(--color-text-main);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+}
+
+.grid-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--border-radius);
+    aspect-ratio: 4/5;
+    background-color: var(--color-bg-secondary);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.gallery-item .overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: var(--transition-smooth);
+}
+
+.gallery-item:hover img {
+    transform: scale(1.05);
+}
+
+.gallery-item:hover .overlay {
+    opacity: 1;
+}
+
+.gallery-item .overlay span {
+    color: #fff;
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-style: italic;
+    transform: translateY(20px);
+    transition: var(--transition-smooth);
+}
+
+.gallery-item:hover .overlay span {
+    transform: translateY(0);
+}
+
+/* ==========================================================================
+   Info Blocks (Preparo e Cuidados)
+   ========================================================================== */
+.split-layout {
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+}
+
+.split-layout.reverse {
+    flex-direction: row-reverse;
+}
+
+.split-content {
+    flex: 1;
+}
+
+.split-image {
+    flex: 1;
+    position: relative;
+}
+
+.split-image img {
+    border-radius: var(--border-radius);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+}
+
+.split-content h2 {
+    font-size: 2.5rem;
+    font-style: italic;
+    margin-bottom: 1.5rem;
+}
+
+.split-content p {
+    color: var(--color-text-muted);
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+}
+
+/* Lista Elegante */
+.elegant-list li {
+    margin-bottom: 1.2rem;
+    padding-left: 2rem;
+    position: relative;
+    color: var(--color-text-muted);
+}
+
+.elegant-list li::before {
+    content: "•";
+    color: var(--color-accent);
+    font-size: 2rem;
+    position: absolute;
+    left: 0;
+    top: -12px;
+}
+
+.elegant-list strong {
+    color: var(--color-text-main);
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: 1.2rem;
+    margin-right: 0.5rem;
+}
+
+/* Accordion Custom */
+.accordion {
+    border-top: 1px solid rgba(0,0,0,0.1);
+}
+
+.accordion-item {
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+.accordion-header {
+    width: 100%;
+    text-align: left;
+    padding: 1.5rem 0;
+    background: none;
+    border: none;
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    color: var(--color-text-main);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: var(--transition-smooth);
+}
+
+.accordion-header::after {
+    content: '+';
+    font-family: var(--font-body);
+    font-size: 1.5rem;
+    font-weight: 300;
+    transition: var(--transition-smooth);
+}
+
+.accordion-header.active {
+    color: var(--color-accent);
+}
+
+.accordion-header.active::after {
+    content: '−';
+    transform: rotate(180deg);
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-out;
+}
+
+.accordion-content p {
+    padding-bottom: 1.5rem;
+    margin-bottom: 0;
+    color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.footer {
+    background-color: var(--color-text-main);
+    color: var(--color-bg-primary);
+    padding: 5rem 0 2rem;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 4rem;
+}
+
+.footer h3, .footer h4 {
+    color: var(--color-bg-primary);
+}
+
+.footer-brand h3 {
+    font-size: 2rem;
+    font-style: italic;
+    margin-bottom: 0.5rem;
+}
+
+.footer-brand p {
+    color: var(--color-accent);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.85rem;
+}
+
+.footer-logo {
+    height: 100px; /* Mantém a logo no rodapé limpa e proporcional ao menu */
+    width: auto;
+    display: block;
+}
+
+.footer h4 {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 1.5rem;
+    color: var(--color-accent);
+}
+
+.footer-links li {
+    margin-bottom: 0.8rem;
+}
+
+.footer-links a {
+    color: #ccc;
+}
+
+.footer-links a:hover {
+    color: #fff;
+}
+
+.footer-location p {
+    color: #ccc;
+    margin-bottom: 0.5rem;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    color: #888;
+    font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   Reviews Section (Google)
+   ========================================================================== */
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.review-card {
+    background-color: var(--color-bg-primary);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+    border-left: 3px solid var(--color-accent);
+}
+
+.review-card .stars {
+    color: #FABB05; /* Google Gold */
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    letter-spacing: 2px;
+}
+
+.review-card .review-text {
+    font-style: italic;
+    color: var(--color-text-muted);
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+}
+
+.review-card .review-author {
+    font-weight: 700;
+    font-family: var(--font-heading);
+    color: var(--color-text-main);
+    text-align: right;
+}
+
+/* ==========================================================================
+   Instagram Feed Carousel & Cards (Premium)
+   ========================================================================== */
+.carousel-container {
+    position: relative;
+    max-width: 1200px;
+    margin: 3rem auto 0;
+    display: flex;
+    align-items: center;
+}
+
+.carousel-track-wrapper {
+    overflow: hidden;
+    width: 100%;
+    padding: 1rem 0;
+}
+
+.carousel-track {
+    display: flex;
+    gap: 1.5rem;
+    transition: transform 0.5s ease-in-out;
+}
+
+.carousel-btn {
+    background: var(--color-bg-glass);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-main);
+    font-size: 1.5rem;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.carousel-btn:hover {
+    background: var(--color-accent);
+    color: white;
+    border-color: var(--color-accent);
+    box-shadow: 0 4px 20px rgba(184, 134, 11, 0.4);
+}
+
+.prev-btn {
+    left: -25px;
+}
+
+.next-btn {
+    right: -25px;
+}
+
+@media (max-width: 1250px) {
+    .prev-btn { left: 10px; }
+    .next-btn { right: 10px; }
+}
+
+/* Instagram Card Design */
+.instagram-card {
+    background: white;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    width: 280px; /* Perfeitamente dimensionado para caber 4 na largura no desktop */
+    flex-shrink: 0;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.instagram-card.highlight {
+    animation: cardHighlight 1.5s ease;
+}
+
+@keyframes cardHighlight {
+    0% { transform: scale(1); box-shadow: 0 5px 15px rgba(0,0,0,0.02); }
+    30% { transform: scale(1.05); box-shadow: 0 0 25px rgba(184, 134, 11, 0.3); border-color: var(--color-accent); }
+    100% { transform: scale(1); box-shadow: 0 5px 15px rgba(0,0,0,0.02); }
+}
+
+.instagram-card-header {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--color-border-light);
+}
+
+.instagram-card-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid var(--color-accent);
+}
+
+.instagram-card-user-info {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.instagram-card-username {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--color-text-main);
+    text-decoration: none;
+}
+
+.instagram-card-username:hover {
+    color: var(--color-accent);
+}
+
+.instagram-card-location {
+    font-size: 0.7rem;
+    color: var(--color-text-muted);
+}
+
+.instagram-card-image-wrapper {
+    position: relative;
+    width: 100%;
+    height: 280px;
+    overflow: hidden;
+    background: #f0f0f0;
+}
+
+.instagram-card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.instagram-card:hover .instagram-card-image {
+    transform: scale(1.03);
+}
+
+.instagram-card-actions {
+    display: flex;
+    padding: 0.75rem 0.75rem 0.5rem;
+    gap: 0.75rem;
+    font-size: 1.1rem;
+}
+
+.instagram-card-action-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--color-text-main);
+    padding: 0;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.instagram-card-action-btn:hover {
+    transform: scale(1.2);
+}
+
+.instagram-card-action-btn.like-btn.liked {
+    color: #ed4956;
+    animation: heartBeat 0.3s ease;
+}
+
+@keyframes heartBeat {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+.instagram-card-likes {
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0 0.75rem;
+    margin-bottom: 0.25rem;
+    color: var(--color-text-main);
+}
+
+.instagram-card-caption {
+    font-size: 0.8rem;
+    padding: 0 0.75rem;
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+    color: var(--color-text-main);
+}
+
+.instagram-card-caption-username {
+    font-weight: 700;
+    margin-right: 0.25rem;
+}
+
+.instagram-card-comments {
+    border-top: 1px solid var(--color-border-light);
+    padding: 0.5rem 0.75rem;
+    max-height: 110px;
+    overflow-y: auto;
+    background: #fafafa;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    scrollbar-width: thin;
+    scrollbar-color: #ddd transparent;
+}
+
+.instagram-card-comments::-webkit-scrollbar {
+    width: 4px;
+}
+.instagram-card-comments::-webkit-scrollbar-thumb {
+    background: #ddd;
+    border-radius: 2px;
+}
+
+.instagram-comment {
+    font-size: 0.75rem;
+    line-height: 1.3;
+    color: #444;
+    animation: fadeInComment 0.4s ease;
+}
+
+@keyframes fadeInComment {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.instagram-comment-author {
+    font-weight: 700;
+    margin-right: 0.25rem;
+    color: var(--color-text-main);
+}
+
+.instagram-card-input-area {
+    display: flex;
+    border-top: 1px solid var(--color-border-light);
+    padding: 0.5rem;
+    background: white;
+}
+
+.instagram-card-input {
+    flex-grow: 1;
+    border: none;
+    outline: none;
+    font-size: 0.75rem;
+    padding: 0.25rem;
+    font-family: inherit;
+}
+
+.instagram-card-send-btn {
+    background: none;
+    border: none;
+    color: var(--color-accent);
+    font-weight: 700;
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: color 0.2s ease;
+    padding: 0 0.5rem;
+}
+
+.instagram-card-send-btn:hover {
+    color: #9c720a;
+}
+
+/* ==========================================================================
+   Map Section
+   ========================================================================== */
+.map-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+/* ==========================================================================
+   Animations
+   ========================================================================== */
+.fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.delay-1 { transition-delay: 0.1s; }
+.delay-2 { transition-delay: 0.2s; }
+
+/* ==========================================================================
+   Media Queries
+   ========================================================================== */
+@media (max-width: 900px) {
+    .split-layout, .split-layout.reverse {
+        flex-direction: column;
+        gap: 2rem;
+    }
+    
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        text-align: center;
+    }
+    
+    .nav-links, .nav-cta {
+        display: none; /* Em um projeto real, adicionaríamos um menu mobile aqui */
+    }
+}
+
+@media (max-width: 600px) {
+    .hero h1 { font-size: 2.5rem; }
+    .hero-buttons { flex-direction: column; }
+    .btn-primary, .btn-outline { width: 100%; text-align: center; }
+}
