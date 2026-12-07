@@ -11,8 +11,10 @@
     --accent-red: #942B2B;
 
     --font-serif: 'Playfair Display', Georgia, serif;
+    --font-watermark: 'Barlow Condensed', 'Arial Narrow', sans-serif;
     --font-cursive: 'Monsieur La Doulaise', cursive;
     --font-sans: 'Outfit', system-ui, -apple-system, sans-serif;
+    --watermark-color: #E3DED6;
 
     --radius: 4px;
     --shadow-card: 0 8px 24px rgba(17, 17, 17, 0.05);
@@ -83,6 +85,7 @@ ul {
 .section-block {
     padding: 5.5rem 0;
     border-top: 1px solid var(--ink-line);
+    overflow-x: clip;
 }
 
 .section-label {
@@ -97,28 +100,55 @@ ul {
     margin-bottom: 0.75rem;
 }
 
-.heading-lockup {
-    margin-bottom: 1.25rem;
+/* Watermark + overlaid Monsieur La Doulaise cursive effect */
+.watermark-lockup {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding-bottom: 0.9rem;
+    margin-bottom: 0.9rem;
+}
+
+.watermark-word {
+    display: block;
+    font-family: var(--font-watermark);
+    font-weight: 800;
+    font-size: clamp(3.6rem, 16vw, 8.2rem);
+    line-height: 0.85;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: var(--watermark-color);
+    opacity: 0.85;
+    user-select: none;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.watermark-word.is-long {
+    font-size: clamp(2.85rem, 12.2vw, 7.2rem);
+}
+
+.watermark-cursive {
+    position: absolute;
+    left: 26%;
+    bottom: 0.1rem;
+    z-index: 2;
+    font-family: var(--font-cursive);
+    font-weight: 400;
+    font-size: clamp(2.6rem, 8.5vw, 4.2rem);
+    line-height: 1;
+    color: var(--accent-red);
+    white-space: nowrap;
+    pointer-events: none;
 }
 
 .serif-title {
     font-family: var(--font-serif);
     font-weight: 400;
-    font-size: clamp(2rem, 6vw, 2.5rem);
-    line-height: 1.15;
+    font-size: clamp(1.9rem, 5.5vw, 2.5rem);
+    line-height: 1.2;
     color: var(--ink);
-    margin: 0;
-}
-
-.cursive-accent {
-    display: block;
-    font-family: var(--font-cursive);
-    font-weight: 400;
-    font-size: clamp(2.5rem, 7vw, 3rem);
-    line-height: 1.35;
-    color: var(--accent-red);
-    margin-top: 0.25rem;
-    padding-left: 0.2rem;
+    margin: 0 0 0.85rem;
 }
 
 .section-header {
@@ -219,6 +249,7 @@ ul {
 .hero {
     padding: 3rem 0 5rem;
     background-color: var(--bg-cream);
+    overflow-x: clip;
 }
 
 .hero-grid {
@@ -934,11 +965,42 @@ ul {
     }
 
     .serif-title {
-        font-size: clamp(2.4rem, 3.8vw, 3.35rem);
+        font-size: clamp(2.2rem, 3.4vw, 3.2rem);
     }
 
-    .cursive-accent {
-        font-size: clamp(2.8rem, 4.2vw, 3.6rem);
+    .watermark-lockup {
+        padding-bottom: 1.1rem;
+        margin-bottom: 1.1rem;
+    }
+
+    .watermark-word {
+        font-size: clamp(5.2rem, 8.8vw, 9.2rem);
+    }
+
+    .watermark-word.is-long {
+        font-size: clamp(4.4rem, 7.6vw, 8.4rem);
+    }
+
+    .watermark-cursive {
+        left: 22%;
+        bottom: 0;
+        font-size: clamp(3.4rem, 5.2vw, 4.8rem);
+    }
+
+    .hero-copy .watermark-word {
+        font-size: clamp(4.6rem, 7.2vw, 7.2rem);
+    }
+
+    .hero-copy .watermark-cursive {
+        font-size: clamp(3rem, 4.6vw, 4.2rem);
+    }
+
+    .split-content .watermark-word {
+        font-size: clamp(4.2rem, 6.2vw, 6.4rem);
+    }
+
+    .split-content .watermark-cursive {
+        font-size: clamp(2.8rem, 4.2vw, 3.8rem);
     }
 
     .hero {
