@@ -11,28 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 2. Accordion Logic for "Guia de Cicatrização"
-    const accordionHeaders = document.querySelectorAll('.accordion-header');
-    accordionHeaders.forEach(header => {
-        header.addEventListener('click', function () {
-            this.classList.toggle('active');
-            const content = this.nextElementSibling;
-            if (content.style.maxHeight) {
-                content.style.maxHeight = null;
-            } else {
-                content.style.maxHeight = content.scrollHeight + 'px';
-            }
-
-            accordionHeaders.forEach(otherHeader => {
-                if (otherHeader !== this && otherHeader.classList.contains('active')) {
-                    otherHeader.classList.remove('active');
-                    otherHeader.nextElementSibling.style.maxHeight = null;
-                }
-            });
-        });
-    });
-
-    // 3. Scroll Reveal Animations (Intersection Observer)
+    // 2. Scroll Reveal Animations (Intersection Observer)
     const fadeElements = document.querySelectorAll('.fade-up');
     const observer = new IntersectionObserver((entries, obs) => {
         entries.forEach(entry => {
