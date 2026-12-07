@@ -298,7 +298,8 @@ ul {
 }
 
 .hero-copy .watermark-lockup {
-    display: block;
+    display: flex;
+    justify-content: center;
     width: 100%;
     max-width: 100%;
     text-align: center;
@@ -306,10 +307,11 @@ ul {
 }
 
 .hero-copy .watermark-word {
+    flex: 0 0 auto;
     font-size: clamp(3.8rem, 20vw, 9rem);
     color: #FFFFFF;
     opacity: 1;
-    transform: scaleX(0.74);
+    transform: scaleX(0.72);
     transform-origin: center;
 }
 
@@ -1058,7 +1060,7 @@ ul {
 
     .hero-copy .watermark-word {
         font-size: clamp(8rem, 19vw, 18rem);
-        transform: scaleX(0.78);
+        transform: scaleX(0.8);
         transform-origin: center;
     }
 
